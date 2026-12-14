@@ -104,13 +104,37 @@ The PDFs are not stored in this repository. Download them into the repository fo
 
 Then run the test: `python rag-test\run_eval.py`. The EKS guide changes over time, so a newer download may move or change some answers.
 
+## Web UI (Streamlit)
+
+The same RAG engine also runs as a web page. It uses the `PdfIndex` class from `chat_rag_gui.py`, so retrieval and answers work exactly as they do in the desktop app.
+
+```
+py -m pip install streamlit
+py -m streamlit run streamlit_app.py
+```
+
+On Windows you can also double-click `run_web.bat`. The page opens at http://localhost:8501. Ollama must be running, with the same models.
+
+| Area | What it shows |
+|---|---|
+| Sidebar | Upload a PDF or pick a sample PDF; choose the model (llama3.2 or qwen2.5:3b); page and chunk counts; search mode (keyword, or keyword + semantic) |
+| Chat | The question and the answer, with the cited pages as chips and the answer time |
+| Evidence | The sentences quoted word for word from the PDF |
+| Retrieved excerpts | The chunks sent to the model, with their page numbers |
+| Buttons | Sample questions from `rag-test/questions.json`, Clear chat, Download chat |
+
+![Web UI](docs/web-ui.jpg)
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `chat_rag_gui.py` | The app |
+| `streamlit_app.py` | Web UI (Streamlit) on top of the same retrieval code |
+| `run_web.bat` | Starts the web UI on Windows |
+| `docs/web-ui.jpg` | Screenshot of the web UI |
 | `chat_rag_gui_README.md` | How to run it and how the code works |
-| `requirements.txt` | Python packages: pypdf, scikit-learn, numpy |
+| `requirements.txt` | Python packages: pypdf, scikit-learn, numpy, streamlit |
 | `chat_rag_gui.original.py` | The version before these improvements, for comparison |
 | `rag-test\questions.md`, `questions.json` | The 16 questions, answers, source pages and scoring terms |
 | `rag-test\run_eval.py` | Runs the test: `python rag-test\run_eval.py` |
