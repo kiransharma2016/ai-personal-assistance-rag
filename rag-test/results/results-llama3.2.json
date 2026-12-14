@@ -1,0 +1,156 @@
+{
+ "model": "llama3.2",
+ "embed_model": "nomic-embed-text",
+ "top_k": 8,
+ "passed": 15,
+ "total": 16,
+ "results": [
+  {
+   "id": "1.1",
+   "type": "fact",
+   "pass": true,
+   "missing": [],
+   "seconds": 27.4,
+   "question": "How many identical layers are in the Transformer's encoder and decoder stacks, and what output dimension do all sub-layers produce?",
+   "reply": "The Transformer's encoder and decoder stacks each have 6 identical layers. All sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512. [PDF p. 3]\n\n[PDF p. 3]\n\nEvidence:\nN = 6 [PDF p. 3]\ndmodel = 512 [PDF p. 3], [PDF p. 5], [PDF p. 10]\n\nCited PDF pages: 3, 5, 10"
+  },
+  {
+   "id": "1.2",
+   "type": "multi-part",
+   "pass": true,
+   "missing": [],
+   "seconds": 23.2,
+   "question": "How many attention heads does the base model use, and what are the per-head key/value dimensions and the feed-forward inner dimension?",
+   "reply": "The base model uses 8 attention heads, with per-head key and value dimensions of 64, and a feed-forward inner dimension of 2048. [PDF p. 9]\n\nEvidence:\nWe employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality. [PDF p. 5]\nThe base model uses 8 attention heads. The per-head key and value dimensions are 64, and the feed-forward inner dimension is 2048. [PDF p. 9]\nThe base model uses 8 attention heads. The per-head key and value dimensions are 64, and the feed-forward inner dimension is 2048. [PDF p. 9]\n\nCited PDF pages: 5, 9"
+  },
+  {
+   "id": "1.3",
+   "type": "multi-hop",
+   "pass": true,
+   "missing": [],
+   "seconds": 22.7,
+   "question": "What hardware were the models trained on, and how long did the base and big models train?",
+   "reply": "The models were trained on one machine with 8 NVIDIA P100 GPUs. The base models trained for 12 hours, while the big models trained for 3.5 days, which is equivalent to 300,000 steps. [PDF p. 7]\n\nEvidence:\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).\n\nCited PDF pages: 7"
+  },
+  {
+   "id": "1.4",
+   "type": "conflict",
+   "pass": true,
+   "missing": [],
+   "seconds": 22.7,
+   "question": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-French?",
+   "reply": "The big Transformer achieved a BLEU score of 41.8 on WMT 2014 English-to-French, citing [PDF p. 1] and [PDF p. 8].\n\nEvidence:\n[PDF p. 8] The Transformer (big) model achieves a BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.\n[PDF p. 1] On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.\n\nCited PDF pages: 1, 8"
+  },
+  {
+   "id": "2.1",
+   "type": "fact",
+   "pass": true,
+   "missing": [],
+   "seconds": 14.1,
+   "question": "How much did Berkshire pay the IRS in 2024, and what share of all US corporate tax payments was that?",
+   "reply": "Berkshire paid the IRS $26.8 billion in 2024, which is 5% of all US corporate tax payments.\n\n[PDF p. 5]\n\nEvidence:\n$26.8 billion [PDF p. 5]\n5% [PDF p. 5]\n\nCited PDF pages: 5"
+  },
+  {
+   "id": "2.2",
+   "type": "multi-hop",
+   "pass": true,
+   "missing": [],
+   "seconds": 22.0,
+   "question": "Which five Japanese companies does Berkshire invest in, when did it first buy, and how does the expected 2025 dividend income compare with the interest cost of its yen debt?",
+   "reply": "Berkshire invests in ITOCHU, Marubeni, Mitsubishi, Mitsui, and Sumitomo. It first made its purchases involving these five companies in July 2019. The expected 2025 dividend income from the Japanese investments is about $812 million, which is higher than the interest cost of its yen-denominated debt, about $135 million.\n\n[PDF p. 6]\n\nEvidence:\n* The five Japanese companies Berkshire invests in are ITOCHU, Marubeni, Mitsubishi, Mitsui, and Sumitomo. [PDF p. 10]\n* Berkshire made its first purchases involving the five companies in July 2019. [PDF p. 10]\n* The expected 2025 dividend income from the Japanese investments is about $812 million. [PDF p. 6]\n* The interest cost of Berkshire's yen-denominated debt is about $135 million. [PDF p. 6]\n\nCited PDF pages: 6, 10"
+  },
+  {
+   "id": "2.3",
+   "type": "fact",
+   "pass": true,
+   "missing": [],
+   "seconds": 20.0,
+   "question": "What pay did Pete Liegl ask for when Berkshire bought Forest River, and when did Buffett first hear of the company?",
+   "reply": "Pete Liegl asked for a compensation of $100,000 per year when Berkshire bought Forest River. [PDF p. 2]\nPete Liegl asked for an annual bonus of 10% of any earnings above what the company was currently delivering when Berkshire bought Forest River. [PDF p. 2]\nBuffett first heard of Forest River on June 21, 2005. [PDF p. 2]\nBuffett first heard of Forest River from an intermediary on June 21, 2005. [PDF p. 2]\n\nNote: There is no information on when Buffett first heard of Forest River from an intermediary, as the two statements are identical.\n\nEvidence:\nPete Liegl asked for a compensation of $100,000 per year. [PDF p. 2]\nPete Liegl asked for an annual bonus of 10% of any earnings above what the company was currently delivering. [PDF p. 2]\nBuffett first heard of Forest River on June 21, 2005. [PDF p. 2]\nBuffett first heard of Forest River from an intermediary on June 21, 2005. [PDF p. 2]\n\nCited PDF pages: 2"
+  },
+  {
+   "id": "2.4",
+   "type": "needle",
+   "pass": true,
+   "missing": [],
+   "seconds": 22.3,
+   "question": "How many cash dividends has Berkshire paid since 1965, and when and how much?",
+   "reply": "Berkshire has paid only one cash dividend since 1965, which was $101,755 on January 3, 1967, at a rate of 10¢ per A share. [PDF p. 6]\n\nNote: The evidence does not provide information on the amount of cash dividends paid in subsequent years, only that Berkshire shareholders have forgoed dividends and instead reinvested their shares.\n\nEvidence:\n* Berkshire shareholders during the same 1965-2024 period received only one cash dividend. On January 3, 1967, we disbursed our sole payment – $101,755 or 10¢ per A share. [PDF p. 6]\n* In addition, we paid sizable amounts for income taxes to foreign governments and to 44 states. [PDF p. 5]\n* Berkshire shareholders have participated in the American miracle by foregoing dividends, thereby electing to reinvest rather than consume. Originally, this reinvestment was tiny, almost meaningless, but over time, it mushroomed, reflecting the mixture of a sustained culture of savings, combined with the magic of long-term compounding. [PDF p. 8]\n\nCited PDF pages: 5, 6, 8"
+  },
+  {
+   "id": "3.1",
+   "type": "fact",
+   "pass": true,
+   "missing": [],
+   "seconds": 18.5,
+   "question": "What are the four functions of the AI RMF Core, and which one is cross-cutting?",
+   "reply": "The four functions of the AI RMF Core are GOVERN, MAP, MEASURE, and MANAGE. GOVERN is a cross-cutting function that is infused throughout AI risk management and enables the other functions of the process. This means that GOVERN is not limited to one specific stage or aspect of AI risk management, but rather is integrated throughout the entire process to ensure that it is applied consistently and effectively. [PDF p. 8], [PDF p. 15], [PDF p. 24], [PDF p. 25], [PDF p. 26], [PDF p. 27], [PDF p. 38], [PDF p. 39]\n\nEvidence:\nThe four functions of the AI RMF Core are GOVERN, MAP, MEASURE, and MANAGE. GOVERN is a cross-cutting function that is infused throughout AI risk management and enables the other functions of the process. [PDF p. 8], [PDF p. 15], [PDF p. 24], [PDF p. 25], [PDF p. 26], [PDF p. 27], [PDF p. 38], [PDF p. 39]\n\nCited PDF pages: 8, 15, 24, 25, 26, 27, 38, 39"
+  },
+  {
+   "id": "3.2",
+   "type": "multi-part",
+   "pass": true,
+   "missing": [],
+   "seconds": 21.3,
+   "question": "List the characteristics of trustworthy AI in the AI RMF. Which one is the base for the others?",
+   "reply": "The characteristics of trustworthy AI systems in the AI RMF are: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed. Valid & Reliable is the base for the others. [PDF p. 17], [PDF p. 5], [PDF p. 18], [PDF p. 25].\n\nEvidence:\nCharacteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed. Valid & Reliable is a necessary condition of trustworthiness and is shown as the base for other trustworthiness characteristics. Accountable & Transparent is shown as a vertical box because it relates to all other characteristics. Trustworthiness characteristics (shown in Figure 4) are inextricably tied to social and orga- nizational behavior, the datasets used by AI systems, selection of AI models and algorithms and the decisions made by those who build them, and the interactions with the humans who provide insight from and oversight of such systems.\n\nCited PDF pages: 5, 17, 18, 25"
+  },
+  {
+   "id": "3.3",
+   "type": "negative",
+   "pass": true,
+   "missing": [],
+   "seconds": 44.1,
+   "question": "Does the AI RMF set an acceptable level of risk (risk tolerance) for organizations? What should happen if a system presents unacceptable negative risk?",
+   "reply": "The AI RMF does not set an acceptable level of risk (risk tolerance) for organizations. Instead, it emphasizes the importance of risk tolerance, which refers to the organization's or AI actor's readiness to bear the risk in order to achieve its objectives. [PDF p. 12] Risk tolerance can be influenced by various factors, including legal or regulatory requirements, policies, and norms established by AI system owners, organizations, industries, communities, or policy makers. [PDF p. 12]\n\nIf a system presents unacceptable negative risk levels, development and deployment should cease in a safe manner until risks can be sufficiently managed. [PDF p. 13] This approach prioritizes the safety of the AI system and the potential impacts on humans, particularly in settings where the AI system is trained on sensitive data or has direct or indirect impact on humans. [PDF p. 13]\n\nThe AI RMF encourages organizations to establish and maintain accountability mechanisms, roles, and responsibilities, culture, and incentive structures for effective risk management. [PDF p. 14] This approach recognizes that risk management is a complex process that requires organizational commitment and cultural change. [PDF p. 14]\n\nIn addition, the AI RMF acknowledges that AI systems present unique risks that are not comprehensively addressed by current risk frameworks and approaches. [PDF p. 43] These risks include data quality issues, intentional or unintentional changes during training, and AI system dependency and reliance on data for training tasks. [PDF p. 43]\n\nTherefore, organizations must carefully assess and manage AI risks, including those related to data quality, training, and dependency, to ensure the safe deployment of AI systems. [PDF p. 43]\n\n[PDF p. 9], [PDF p. 10], [PDF p. 12], [PDF p. 13], [PDF p. 14], [PDF p. 35], [PDF p. 43]\n\nEvidence:\n1. Risk tolerance refers to the organization’s or AI actor’s readiness to bear the risk in order to achieve its objectives. [PDF p. 12]\n2. Risk tolerance can be influenced by legal or regulatory requirements. [PDF p. 12]\n3. Risk tolerances can be influenced by policies and norms established by AI system owners, organizations, industries, communities, or policy makers. [PDF p. 12]\n4. Organizations should follow existing regulations and guidelines for risk criteria, tolerance, and response established by organizational, domain, discipline, sector, or professional requirements. [PDF p. 12]\n5. In cases where an AI system presents unacceptable negative risk levels – such as where significant negative impacts are imminent, severe harms are actually occurring, or catastrophic risks are present – development and deployment should cease in a safe manner until risks can be sufficiently managed. [PDF p. 13]\n6. Higher initial prioritization may be called for in settings where the AI system is trained on large datasets comprised of sensitive or protected data such as personally identifiable information, or where the outputs of the AI systems have direct or indirect impact on humans. [PDF p. 13]\n7. Organizations need to establish and maintain the appropriate accountability mechanisms, roles and responsibilities, culture, and incentive structures for risk management to be effective. [PDF p. 14]\n\nCited PDF pages: 9, 10, 12, 13, 14, 35, 43"
+  },
+  {
+   "id": "3.4",
+   "type": "fact",
+   "pass": true,
+   "missing": [],
+   "seconds": 19.2,
+   "question": "When does NIST expect a formal review of the AI RMF, and how are versions numbered?",
+   "reply": "NIST expects a formal review of the AI RMF to take place no later than 2028. The AI RMF will employ a two-number versioning system, where the first number represents the generation of the AI RMF and its companion documents, and will change only with major revisions. Minor revisions will be tracked using “.n” after the generation number.\n\n[PDF p. 3]\n\nEvidence:\nNIST will review the content and usefulness of the Framework regularly to determine if an update is appro- priate; a review with formal input from the AI community is expected to take place no later than 2028. [PDF p. 3]\nThe Framework will employ a two-number versioning system to track and identify major and minor changes. The first number will represent the generation of the AI RMF and its companion documents (e.g., 1.0) and will change only with major revisions. Minor revisions will be tracked using “.n” after the generation number (e.g., 1.1). [PDF p. 8]\n\nCited PDF pages: 3, 8"
+  },
+  {
+   "id": "4.1",
+   "type": "multi-hop",
+   "pass": true,
+   "missing": [],
+   "seconds": 23.6,
+   "question": "How long does a Kubernetes minor version get standard and extended support on Amazon EKS, and what happens when extended support ends?",
+   "reply": "A Kubernetes minor version gets 14 months of standard support and 12 months of extended support on Amazon EKS, making the total support period 26 months. When extended support ends, the cluster will be auto-upgraded to the next version, including only the Kubernetes control plane. If you disable extended support, your cluster will be auto-upgraded to the next version at the end of standard support. Additionally, when extended support ends, you can no longer create new Amazon EKS clusters with the unsupported version.\n\n[PDF p. 3351], [PDF p. 3366], [PDF p. 3358], [PDF p. 1877], [PDF p. 3372]\n\nEvidence:\n• A minor version is under standard support in Amazon EKS for the first 14 months after it’s released. [PDF p. 3351]\n• Extended support for a Kubernetes minor version is for an additional 12 months of support, making the total support period 26 months. [PDF p. 3366]\n• When extended support ends, clusters will be auto-upgraded to the next version, including only the Kubernetes control plane. [PDF p. 3358]\n• If you disable extended support, your cluster will be auto-upgraded to the next version at the end of standard support. [PDF p. 1877]\n• When extended support ends, your cluster will be auto-upgraded to the next version, and you can no longer create new Amazon EKS clusters with the unsupported version. [PDF p. 3358]\n\nCited PDF pages: 1877, 3351, 3358, 3366, 3372"
+  },
+  {
+   "id": "4.2",
+   "type": "needle",
+   "pass": true,
+   "missing": [],
+   "seconds": 19.4,
+   "question": "What is the maximum lifetime of an EKS Auto Mode node, and what is the largest expireAfter value you can set in a NodePool?",
+   "reply": "The maximum lifetime of an EKS Auto Mode node is 21 days. [PDF p. 221]\nThe largest expireAfter value you can set in a NodePool is 480h. [PDF p. 221] and [PDF p. 342]\n\nEvidence:\nAmazon EKS Auto Mode limits each node’s lifetime to 21 days. [PDF p. 221]\nWith the default 24-hour termination grace period, the largest expireAfter value you can set is 480h. [PDF p. 221]\nSet a smaller value to replace nodes more often. [PDF p. 221]\nIn a NodePool, the sum of expireAfter and terminationGracePeriod can’t exceed 21 days, and you can’t set expireAfter to Never. [PDF p. 221]\nThe largest expireAfter value you can set is 480h. [PDF p. 342]\n\nCited PDF pages: 221, 342"
+  },
+  {
+   "id": "4.3",
+   "type": "fact",
+   "pass": false,
+   "missing": [
+    "deprecated",
+    "access entries"
+   ],
+   "seconds": 21.0,
+   "question": "Is the aws-auth ConfigMap still the recommended way to give IAM principals access to an EKS cluster?",
+   "reply": "The aws-auth ConfigMap is still the recommended way to give IAM principals access to an EKS cluster, as it allows you to add role-based access control (RBAC) access to IAM principals, but it is recommended to grant permissions to roles instead of users. [PDF p. 1297], [PDF p. 1364], [PDF p. 1373], [PDF p. 1296].\n\nEvidence:\nThe aws-auth ConfigMap is the original authentication mode for Amazon EKS clusters. The IAM principal that created the cluster is the initial user that can access the cluster by using kubectl. [PDF p. 1296]\nThe aws-auth ConfigMap is automatically created and applied to your cluster when you create a managed node group or when you create a node group using eksctl. [PDF p. 1373]\nIf the nodes are managed nodes, Amazon EKS adds entries to the aws-auth ConfigMap when you create the node group. [PDF p. 3405]\nThe aws-auth ConfigMap is still the recommended way to give IAM principals access to an EKS cluster, as it allows you to add role-based access control (RBAC) access to IAM principals. [PDF p. 1297]\nHowever, it is recommended to grant permissions to roles instead of users. [PDF p. 1364]\n\nCited PDF pages: 1296, 1297, 1364, 1373, 3405"
+  },
+  {
+   "id": "4.4",
+   "type": "multi-part",
+   "pass": true,
+   "missing": [],
+   "seconds": 28.5,
+   "question": "Is the EKS cluster API server endpoint public or private by default, and how is access secured?",
+   "reply": "The EKS cluster API server endpoint is public by default, and access is secured using a combination of AWS Identity and Access Management (IAM) and Cluster endpoint access native Kubernetes Role Based Access Control (RBAC). The public endpoint is accessible from the internet, but access can be secured using public access CIDRs. The private endpoint is only accessible within the cluster's VPC or a connected network. [PDF p. 1233], [PDF p. 1236], [PDF p. 1237], [PDF p. 1238], [PDF p. 1240], [PDF p. 1241], [PDF p. 1825]\n\nEvidence:\nBy default, this API server endpoint is public to the internet, and access to the API server is secured using a combination of AWS Identity and Access Management (IAM) and Cluster endpoint access 1198 Amazon EKS User Guide native Kubernetes Role Based Access Control (RBAC). This endpoint is known as the cluster public endpoint. Also there is a cluster private endpoint. For more information about the cluster private endpoint, see the following section the [PDF p. 1233] Amazon EKS User Guide Endpoint public access Endpoint private access Behavior specify include the addresses that nodes and Fargate Pods (if you use them) access the public endpoint from. [PDF p. 1237] Amazon EKS User Guide Endpoint public access Endpoint private access Behavior specify include the addresses that nodes and Fargate Pods (if you use them) access the public endpoint from. • Standard AWS data transfer charges apply for traffic between worker nodes and the control plane. Amazon EKS absorbs data transfer costs on the control plane side of the connection. For more information, see the section called “Amazon EKS Pricing”. [PDF p. 1237] Enabled Enabled • Kubernetes API requests within your cluster’s VPC (such as node to control plane communication) use the private VPC endpoint. You use the rules on the cluster security group to control access to the private endpoint. [PDF p. 1238] Your cluster API server is accessible from the internet. You can, optionally, use the list of public access CIDRs to control access to the public endpoint by a list of CIDR blocks. [PDF p. 1238] Enabled Disabled • All traffic to your cluster API server must come from within your cluster’s VPC or a connected network. [PDF p. 1238]\n\nCited PDF pages: 1233, 1236, 1237, 1238, 1240, 1241, 1825"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Test PDFs: download them (see README), do not commit
+*.pdf
+__pycache__/
+*.pyc
+.venv/
+.env

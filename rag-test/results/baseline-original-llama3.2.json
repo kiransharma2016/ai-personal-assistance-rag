@@ -1,0 +1,114 @@
+[
+ {
+  "id": "1.1",
+  "answer": "The Transformer's encoder and decoder stacks each contain 6 identical layers. All sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.\n\n[PDF p. 3]\n\nCited PDF pages: 3",
+  "missing": [],
+  "secs": 17.5
+ },
+ {
+  "id": "1.2",
+  "answer": "The base model uses 8 parallel attention layers, or heads. For each of these, the per-head key and value dimensions are 64, and the feed-forward inner dimension is 2048.\n\n[PDF p. 5]\n\nCited PDF pages: 5",
+  "missing": [],
+  "secs": 6.7
+ },
+ {
+  "id": "1.3",
+  "answer": "The models were trained on one machine with 8 NVIDIA P100 GPUs. The base models trained for 12 hours, and the big models trained for 3.5 days. \n\n[PDF p. 7]\n\nCited PDF pages: 7",
+  "missing": [],
+  "secs": 6.7
+ },
+ {
+  "id": "1.4",
+  "answer": "I couldn't find the answer in the PDF.",
+  "missing": [
+   "41.8"
+  ],
+  "secs": 8.5
+ },
+ {
+  "id": "2.1",
+  "answer": "Berkshire paid the IRS $26.8 billion in 2024, which is about 5% of all US corporate tax payments. [PDF p. 5]\n\nCited PDF pages: 5",
+  "missing": [],
+  "secs": 6.6
+ },
+ {
+  "id": "2.2",
+  "answer": "The five Japanese companies Berkshire invests in are ITOCHU, Marubeni, Mitsubishi, Mitsui, and Sumitomo.\n\nBerkshire first bought shares in these five companies in July 2019.\n\nThe expected 2025 dividend income from the Japanese investments is $812 million, while the interest cost of its yen-denominated debt is $135 million.\n\n[PDF p. 11]\n\nCited PDF pages: 11",
+  "missing": [],
+  "secs": 7.8
+ },
+ {
+  "id": "2.3",
+  "answer": "Pete Liegl asked for a compensation of $100,000 per year when Berkshire bought Forest River. He first heard of the company on June 21, 2005, when he received a letter detailing relevant data about Forest River, a recreational vehicle manufacturer. [PDF p. 2]\n\nCited PDF pages: 2",
+  "missing": [
+   "10%"
+  ],
+  "secs": 6.3
+ },
+ {
+  "id": "2.4",
+  "answer": "Berkshire shareholders have received only one cash dividend since 1965, which was $101,755 or 10¢ per A share, paid on January 3, 1967. [PDF p. 6]\n\nCited PDF pages: 6",
+  "missing": [],
+  "secs": 4.1
+ },
+ {
+  "id": "3.1",
+  "answer": "The four functions of the AI RMF Core are: \n\n1. GOVERN \n2. MAP \n3. MEASURE \n4. MANAGE \n\nThe GOVERN function is cross-cutting, meaning it is infused throughout the other three functions and is designed to inform and be integrated into each of them. [PDF p. 25]\n\nCited PDF pages: 25",
+  "missing": [],
+  "secs": 6.9
+ },
+ {
+  "id": "3.2",
+  "answer": "According to the AI RMF, the characteristics of trustworthy AI systems are:\n\n1. Valid & Reliable\n2. Safe\n3. Secure and Resilient\n4. Accountable and Transparent\n5. Explainable and Interpretable\n6. Privacy-Enhanced\n7. Fair with Harmful Bias Managed\n\nThe base for the others is \"Valid & Reliable\" (NIST AI 100-1 AI RMF 1.0 [PDF p. 17]).\n\nCited PDF pages: 17",
+  "missing": [],
+  "secs": 6.8
+ },
+ {
+  "id": "3.3",
+  "answer": "I couldn't find the answer in the PDF.",
+  "missing": [
+   "not prescribe",
+   "cease"
+  ],
+  "secs": 11.8
+ },
+ {
+  "id": "3.4",
+  "answer": "I couldn't find the answer in the PDF.",
+  "missing": [
+   "2028"
+  ],
+  "secs": 9.7
+ },
+ {
+  "id": "4.1",
+  "answer": "A Kubernetes minor version gets 12 months of standard support and 12 months of extended support on Amazon EKS. When extended support ends, the cluster will automatically be upgraded to the next version at the end of standard support, unless extended support is disabled. [PDF p. 3372]\n\nCited PDF pages: 3372",
+  "missing": [
+   "14 months"
+  ],
+  "secs": 6.0
+ },
+ {
+  "id": "4.2",
+  "answer": "The maximum lifetime of an EKS Auto Mode node is 21 days, and the largest expireAfter value you can set in a NodePool is 480 hours (or 480h), which is equivalent to 20 days.\n\n[PDF p. 221]\n\nCited PDF pages: 221",
+  "missing": [],
+  "secs": 6.4
+ },
+ {
+  "id": "4.3",
+  "answer": "No, the aws-auth ConfigMap is deprecated. According to the PDF, \"Important The aws-auth ConfigMap is deprecated.\" [PDF p. 1363]\n\nCited PDF pages: 1363",
+  "missing": [
+   "access entries"
+  ],
+  "secs": 7.0
+ },
+ {
+  "id": "4.4",
+  "answer": "The EKS cluster API server endpoint is private by default. Access is secured by enabling private access, which allows Kubernetes API requests that originate from within the cluster's VPC to use the private VPC endpoint. Public access can be enabled, but it requires specifying a CIDR block for the internet to communicate to the public endpoint. [PDF p. 1241]\n\nCited PDF pages: 1241",
+  "missing": [
+   "IAM",
+   "RBAC"
+  ],
+  "secs": 7.0
+ }
+]

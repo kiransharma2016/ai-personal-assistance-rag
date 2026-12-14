@@ -1,0 +1,126 @@
+# Project 2: Chat RAG UI, a local PDF question-answering app
+
+## About the project
+
+Chat RAG UI is a Windows desktop app that answers questions about a PDF using only models that run locally in Ollama. No document leaves the computer. It finds the passages that answer the question with hybrid search (TF-IDF keywords plus `nomic-embed-text` embeddings), has `llama3.2` (3B) answer from those passages, and shows the page each fact came from. It also offers plain chat, voice dictation and read-aloud.
+
+**Result: 15 of 16 test questions answered correctly (93.8%) across four very different PDFs, up from 9 of 16 (56%) for the first version, on a laptop with a 4 GB GPU.**
+
+## What was tested
+
+16 questions, 4 per PDF, each with an answer checked by hand against the PDF text (`rag-test\questions.md`).
+
+| PDF | Pages | What it tests |
+| --- | --- | --- |
+| *Attention Is All You Need* (Transformer paper) | 15 | Technical numbers, tables, and a real contradiction: 41.8 BLEU in the abstract and 41.0 in section 6.1 |
+| Berkshire Hathaway 2024 shareholder letter | 15 | Narrative prose: facts buried in stories, dollar amounts, dates |
+| NIST AI Risk Management Framework 1.0 | 48 | Policy language: lists, definitions, what the framework does *not* do |
+| Amazon EKS User Guide | 3,523 | Scale: finding one sentence in a very large manual |
+
+| Question type | Count | What it checks |
+| --- | --- | --- |
+| Fact | 6 | One fact from one passage |
+| Multi-part | 3 | Several facts from one question, none left out |
+| Multi-hop | 3 | Facts that sit on different pages |
+| Needle | 2 | A small detail in a large document |
+| Conflict | 1 | The PDF contradicts itself; the answer must give the right value |
+| Negative | 1 | The answer is "no, the framework doesn't set that" |
+
+**How a question is scored.** `rag-test\run_eval.py` opens each PDF in the app's own `PdfIndex`, asks the question and checks that the reply contains every required term, for example "8", "64" and "2048" for the attention-head question. Matching ignores case and treats "&" as "and". A few meaning-equivalent phrasings are accepted, for example "does not set" for "not prescribe"; they are listed under `accept` in `questions.json`. The reply must also cite a page the app actually retrieved. I also read every reply by hand.
+
+## Results
+
+| Version | Right page retrieved | Correct answers |
+| --- | --- | --- |
+| Original | 15 / 16 | **9 / 16 (56%)** |
+| + PDF cache, lenient citation parsing, better prompt | 16 / 16 | 11 / 16 (69%) |
+| + text carried across page breaks | 15 / 16 | 12 / 16 (75%) |
+| + hybrid search, evidence-first answers, 8 excerpts, temperature 0 | **16 / 16** | **15 / 16 (93.8%)** |
+
+Per question, original vs final (llama3.2):
+
+| # | Type | Question (short) | Original | Final |
+| --- | --- | --- | --- | --- |
+| 1.1 | Fact | Encoder/decoder layers and model size | ✅ | ✅ |
+| 1.2 | Multi-part | Heads, key/value size, feed-forward size | ✅ | ✅ |
+| 1.3 | Multi-hop | Training hardware and time | ✅ | ✅ |
+| 1.4 | Conflict | English-to-French BLEU score | ❌ said 41.0 | ✅ 41.8 |
+| 2.1 | Fact | Tax paid to the IRS in 2024 | ✅ | ✅ |
+| 2.2 | Multi-hop | Japanese companies, start date, dividends vs interest | ✅ | ✅ |
+| 2.3 | Fact | Pete Liegl's pay and the first-contact date | ❌ left out the 10% bonus | ✅ |
+| 2.4 | Needle | The only cash dividend ever paid | ✅ | ✅ |
+| 3.1 | Fact | The four functions; which one spans the others | ✅ | ✅ |
+| 3.2 | Multi-part | The 7 trustworthiness characteristics | ✅ | ✅ |
+| 3.3 | Negative | Does the framework set a risk tolerance? | ❌ | ✅ |
+| 3.4 | Fact | Review date and version numbering | ❌ | ✅ |
+| 4.1 | Multi-hop | EKS version support periods | ❌ said 12 months | ✅ 14 + 12 months |
+| 4.2 | Needle | Auto Mode node maximum lifetime | ✅ | ✅ |
+| 4.3 | Fact | Is aws-auth still recommended? | ❌ | ❌ |
+| 4.4 | Multi-part | API endpoint default and how it's secured | ❌ | ✅ |
+
+The remaining miss, 4.3, is a model error. The right page was retrieved, but llama3.2 answered that the aws-auth ConfigMap is still recommended; the guide says it's deprecated in favor of access entries. A larger model would likely fix it.
+
+Same pipeline with `qwen2.5:3b` as the answer model: 11 / 16. llama3.2 stays the default.
+
+Median answer time: 22 s per question on an NVIDIA T1200 (4 GB) laptop GPU.
+
+## What was improved, and why
+
+| Problem found in testing | Fix |
+| --- | --- |
+| Correct answers thrown away because the model wrote `(PDF p. 17)` instead of `[PDF p. 17]` | Citation parser accepts the formats small models actually write |
+| Citation repair repeated the same wrong page | The repair prompt names the invalid page and lists the valid ones |
+| Left-out details (10% bonus) and the wrong value of two (41.0) | Evidence-first answer: quote the sentences, then answer from them, keeping every figure and condition |
+| A sentence cut by a page break ("…IAM and" / "…RBAC") | Each page's last chunk includes the first 40 words of the next page |
+| Keyword search missed paraphrased questions; one EKS answer ranked too low | Hybrid search: TF-IDF + `nomic-embed-text`, merged with reciprocal rank fusion; `sublinear_tf`; 8 excerpts |
+| Ligatures such as "ﬁ" never matched typed words | Unicode NFKC normalization |
+| The 3,523-page PDF took 188 s to open, every time | Parallel extraction (65 s), then a disk cache (1.4 s) |
+| Embedding 6,193 chunks takes about 30 minutes | Runs in the background, so keyword search answers right away, and the vectors are cached |
+| A reply looped until the 5-minute timeout | Reply cap (`num_predict` 900), temperature 0, and the context sized to fit the prompt |
+
+## Run it
+
+Requirements: Windows (Tkinter and the voice features), Python 3.10+, and [Ollama](https://ollama.com).
+
+```powershell
+ollama pull llama3.2
+ollama pull nomic-embed-text
+python -m pip install -r requirements.txt
+python chat_rag_gui.py
+```
+
+Click **Open PDF**, choose a PDF, and ask a question in **PDF Q&A** mode. [chat_rag_gui_README.md](chat_rag_gui_README.md) explains the settings and how the code works.
+
+### Get the test PDFs
+
+The PDFs are not stored in this repository. Download them into the repository folder, next to `chat_rag_gui.py`:
+
+| File | Source |
+| --- | --- |
+| `1706.03762v7.pdf` | https://arxiv.org/pdf/1706.03762v7 |
+| `2024ltr.pdf` | https://www.berkshirehathaway.com/letters/2024ltr.pdf |
+| `NIST.AI.100-1.pdf` | https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf |
+| `eks-ug.pdf` | https://docs.aws.amazon.com/pdfs/eks/latest/userguide/eks-ug.pdf |
+
+Then run the test: `python rag-test\run_eval.py`. The EKS guide changes over time, so a newer download may move or change some answers.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `chat_rag_gui.py` | The app |
+| `chat_rag_gui_README.md` | How to run it and how the code works |
+| `requirements.txt` | Python packages: pypdf, scikit-learn, numpy |
+| `chat_rag_gui.original.py` | The version before these improvements, for comparison |
+| `rag-test\questions.md`, `questions.json` | The 16 questions, answers, source pages and scoring terms |
+| `rag-test\run_eval.py` | Runs the test: `python rag-test\run_eval.py` |
+| `rag-test\results\results-llama3.2.json` | Final run: every question, reply, pass/fail and time |
+| `rag-test\results\baseline-original-llama3.2.json` | The original version's run |
+
+## Limits and next steps
+
+- A 3B model still makes the occasional factual error (4.3). A 7B or 8B model should push accuracy higher, at the cost of speed on a 4 GB GPU.
+- The first semantic index of a very large PDF takes about 30 minutes. A smaller embedding model or a GPU with more memory would shorten it.
+- Keyword scoring is strict. The `accept` list covers wording differences found in testing; an LLM-as-judge step would scale better.
+- Scanned PDFs need OCR first.
+- 16 questions show the trend but are a small sample. More questions per document would give a firmer accuracy figure.
