@@ -1,15 +1,32 @@
 {
   "name": "AI Personal Assistant - PDF RAG",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "postStartCommand": "bash .devcontainer/start.sh",
-  "forwardPorts": [8501],
+  "forwardPorts": [
+    8501
+  ],
   "portsAttributes": {
-    "8501": { "label": "PDF RAG web app", "onAutoForward": "openBrowser" }
+    "8501": {
+      "label": "PDF RAG web app",
+      "onAutoForward": "openBrowser"
+    }
   },
   "customizations": {
-    "codespaces": { "openFiles": ["README.md"] },
-    "vscode": { "extensions": ["ms-python.python"] }
-  }
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  },
+  "postAttachCommand": "bash .devcontainer/start.sh"
 }

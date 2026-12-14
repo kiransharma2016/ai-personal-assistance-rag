@@ -132,7 +132,8 @@ On Windows you can also double-click `run_web.bat`. The page opens at http://loc
 1. Click the button (or **Code → Codespaces → Create codespace on main**).
 2. The first start takes about 5–8 minutes: it installs Ollama, pulls `llama3.2` and `nomic-embed-text`, and downloads the three small test PDFs (`.devcontainer/setup.sh`).
 3. The web app then starts on port 8501 and opens in a new tab (`https://<codespace-name>-8501.app.github.dev`). If it does not open, use the **Ports** tab → port 8501 → globe icon.
-4. Pick **Sample PDFs** in the sidebar, or upload your own PDF, and ask a question.
+4. If the page shows 502, open a terminal in the codespace and run `bash .devcontainer/start.sh`.
+5. Pick **Sample PDFs** in the sidebar, or upload your own PDF, and ask a question.
 
 A codespace has no GPU, so answers take about 1–2 minutes on its CPU (15–40 s on the GPU laptop used for the tests). The 3,523-page EKS guide is not downloaded there because indexing it on a CPU takes hours.
 
