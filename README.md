@@ -129,13 +129,21 @@ On Windows you can also double-click `run_web.bat`. The page opens at http://loc
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/kiransharma2016/ai-personal-assistance-rag)
 
-1. Click the button (or **Code → Codespaces → Create codespace on main**).
-2. The first start takes about 5–8 minutes: it installs Ollama, pulls `llama3.2` and `nomic-embed-text`, and downloads the three small test PDFs (`.devcontainer/setup.sh`).
-3. The web app then starts on port 8501 and opens in a new tab (`https://<codespace-name>-8501.app.github.dev`). If it does not open, use the **Ports** tab → port 8501 → globe icon.
-4. If the page shows 502, open a terminal in the codespace and run `bash .devcontainer/start.sh`.
-5. Pick **Sample PDFs** in the sidebar, or upload your own PDF, and ask a question.
+A Codespace is a computer in the cloud that GitHub starts for you, with VS Code in the browser. Personal GitHub accounts get free monthly hours, and nothing is installed on your PC.
 
-A codespace has no GPU, so answers take about 1–2 minutes on its CPU (15–40 s on the GPU laptop used for the tests). The 3,523-page EKS guide is not downloaded there because indexing it on a CPU takes hours.
+**New to Codespaces? Follow these steps.**
+
+1. Sign in to GitHub, or create a free account at https://github.com/signup.
+2. Click the **Open in GitHub Codespaces** button above. Or, on this page, click the green **Code** button → **Codespaces** tab → **Create codespace on main**.
+3. A browser tab opens with VS Code. The first start takes about 5–8 minutes: it installs Ollama, pulls `llama3.2` and `nomic-embed-text`, and downloads the three small test PDFs (`.devcontainer/setup.sh`). Keep the tab open; the **Terminal** panel shows progress.
+4. If VS Code asks *"Do you trust the authors of the files in this folder?"*, click **Trust**. If it suggests rebuilding the container, ignore it.
+5. When setup finishes, the app opens in a new tab (`https://<codespace-name>-8501.app.github.dev`). If it doesn't: bottom panel → **Ports** tab → port 8501 ("PDF RAG web app") → globe icon.
+6. In the sidebar pick **Sample PDFs** or **Upload a PDF**, and ask a question. A Codespace has no GPU, so allow 10–60 seconds per answer and ask one question at a time.
+7. If the page shows **502** or never loads: open **Terminal**, run `bash .devcontainer/start.sh`, and reload the page.
+8. To share the app: **Ports** tab → right-click port 8501 → **Port Visibility** → **Public**, then send the Forwarded Address. Visitors click **Continue** on GitHub's notice page.
+9. When you finish: https://github.com/codespaces → **⋯** next to your codespace → **Stop codespace** or **Delete**. It also stops by itself after 30 minutes without use, so your free hours last.
+
+The 3,523-page EKS guide is not downloaded in a Codespace, because indexing it on a CPU takes hours.
 
 ## Files
 
