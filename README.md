@@ -143,6 +143,20 @@ A Codespace is a computer in the cloud that GitHub starts for you, with VS Code 
 8. To share the app: **Ports** tab → right-click port 8501 → **Port Visibility** → **Public**, then send the Forwarded Address. Visitors click **Continue** on GitHub's notice page.
 9. When you finish: https://github.com/codespaces → **⋯** next to your codespace → **Stop codespace** or **Delete**. It also stops by itself after 30 minutes without use, so your free hours last.
 
+### Ask your first question, step by step
+
+These steps are the same in the live app, in a Codespace and on your own PC.
+
+1. **Get a PDF.** Use one you already have (contract, policy, manual, report). It must contain real text: if you can select words in it, it works; a scanned image does not. No PDF at hand? Download a sample, for example the [Berkshire Hathaway 2024 letter](https://www.berkshirehathaway.com/letters/2024ltr.pdf) or the [NIST AI RMF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf), and save it.
+2. **Upload it.** Sidebar → **Upload a PDF** → drag the file onto the box, or click **Upload** and choose it (up to 200 MB). Or select **Sample PDFs** and pick one from the list.
+3. **Wait for it to be read.** You see "Reading…" then "Indexed <file name>", with the number of pages and passages. A 15-page PDF takes seconds; a 1,000-page PDF a few minutes the first time.
+4. **Ask a question.** Click the box at the bottom ("Ask a question about the PDF…"), type a specific question such as *"How much tax did Berkshire pay in 2024?"*, and press **Enter**. For sample PDFs you can click a ready-made test question.
+5. **Wait for the answer.** A spinner shows while it searches and writes: 10–60 seconds in a Codespace. Don't send another question until the answer appears.
+6. **Check the proof.** The blue chips show the cited pages (e.g. "PDF p. 5"). Open **Evidence quoted from the PDF** for the exact sentences, and **Retrieved excerpts** for the passages the search found.
+7. **Keep going.** Ask follow-up questions in the same box. **Clear chat** starts over, **Download chat** saves the Q&A as a text file, and switching to another PDF resets the chat.
+
+If the answer is *"I couldn't find the answer in the PDF"*, the document probably doesn't say it; try rewording with the words the document is likely to use.
+
 The 3,523-page EKS guide is not downloaded in a Codespace, because indexing it on a CPU takes hours.
 
 ## Files
