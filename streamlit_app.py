@@ -20,6 +20,12 @@ except ImportError:
     sys.modules.update({"tkinter": stub, "tkinter.filedialog": stub.filedialog, "tkinter.ttk": stub.ttk})
 import chat_rag_gui as rag  # noqa: E402  Reuse the tested retrieval and answering code unchanged.
 
+import os  # noqa: E402
+# On a CPU-only server (e.g. Codespaces) send fewer excerpts so answers come back faster.
+if os.getenv("RAG_TOP_K"):
+    rag.TOP_K = int(os.environ["RAG_TOP_K"])
+CPU_NOTE = " This server has no GPU: an answer takes about 1–2 minutes." if os.getenv("CODESPACES") else ""
+
 st.set_page_config(page_title="AI Personal Assistant · PDF RAG", page_icon="📄", layout="wide")
 
 st.markdown("""
@@ -201,6 +207,8 @@ if index:
             if cols[n % 2].button(f"💬 {q['question']}", key=f"q{q['id']}", use_container_width=True):
                 st.session_state.pending = q["question"]
 else:
+    if CPU_NOTE:
+        st.warning("⏳" + CPU_NOTE + " Please ask one question at a time and wait for the answer.")
     st.info("👈 Upload a PDF or pick a sample PDF in the sidebar, then ask a question about it.")
 
 for msg in st.session_state.messages:
@@ -215,7 +223,7 @@ if question and index:
     with st.chat_message("user", avatar="🧑"):
         st.markdown(question)
     with st.chat_message("assistant", avatar="🤖"):
-        with st.spinner(f"Searching the PDF ({index.search_mode()}) and asking {rag.MODEL}…"):
+        with st.spinner(f"Searching the PDF ({index.search_mode()}) and asking {rag.MODEL}…{CPU_NOTE}"):
             started = time.time()
             reply = {"role": "assistant"}
             try:

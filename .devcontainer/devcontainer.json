@@ -28,5 +28,8 @@
       ]
     }
   },
-  "postAttachCommand": "bash .devcontainer/start.sh"
+  "postAttachCommand": "bash .devcontainer/start.sh",
+  "containerEnv": {
+    "RAG_TOP_K": "4"
+  }
 }
