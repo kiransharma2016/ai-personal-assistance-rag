@@ -125,6 +125,17 @@ On Windows you can also double-click `run_web.bat`. The page opens at http://loc
 
 ![Web UI](docs/web-ui.jpg)
 
+## Run it in GitHub Codespaces
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/kiransharma2016/ai-personal-assistance-rag)
+
+1. Click the button (or **Code → Codespaces → Create codespace on main**).
+2. The first start takes about 5–8 minutes: it installs Ollama, pulls `llama3.2` and `nomic-embed-text`, and downloads the three small test PDFs (`.devcontainer/setup.sh`).
+3. The web app then starts on port 8501 and opens in a new tab (`https://<codespace-name>-8501.app.github.dev`). If it does not open, use the **Ports** tab → port 8501 → globe icon.
+4. Pick **Sample PDFs** in the sidebar, or upload your own PDF, and ask a question.
+
+A codespace has no GPU, so answers take about 1–2 minutes on its CPU (15–40 s on the GPU laptop used for the tests). The 3,523-page EKS guide is not downloaded there because indexing it on a CPU takes hours.
+
 ## Files
 
 | File | Purpose |
